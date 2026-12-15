@@ -43,7 +43,7 @@
   <p class="lead">교육을 등록하면 준비 항목과 기한이 생깁니다. 체크한 내용은 저장되어 같은 주소를 여는 모두에게 보입니다. 교육용 가상 데이터만 입력하세요.</p>
 
   <div id="setupNotice" class="notice" hidden>
-    저장소가 아직 연결되지 않았습니다. <b>config.js</b> 파일에 Supabase 프로젝트 주소와 공개용 키를 넣은 뒤 새로 고침하세요.
+    database가 아직 연결되지 않았습니다. <b>config.js</b> 파일에 Supabase 프로젝트 주소와 공개용 키를 넣은 뒤 새로 고침하세요.
   </div>
 
   <section class="box">
@@ -110,7 +110,7 @@ function showMessage(text, kind) {
   messageEl.className = kind || "";
 }
 
-// ---------- 저장소 연결 ----------
+// ---------- database 연결 ----------
 const cfg = window.CHECKBOARD_CONFIG || {};
 let db = null;
 if (cfg.url && cfg.key && window.supabase) {
@@ -124,7 +124,7 @@ if (cfg.url && cfg.key && window.supabase) {
       "파일 탐색기에서 index.html을 더블 클릭해 Chrome이나 Edge로 열어 주세요.";
   } else if (cfg.url && cfg.key && !window.supabase) {
     $("setupNotice").textContent =
-      "주소와 키는 들어 있지만, 저장소 연결에 필요한 도구를 인터넷에서 불러오지 못했습니다. " +
+      "주소와 키는 들어 있지만, database 연결에 필요한 도구를 인터넷에서 불러오지 못했습니다. " +
       "인터넷 연결을 확인하세요. Claude 앱 안의 미리보기 창에서는 인터넷이 막혀 있을 수 있으니, " +
       "index.html 파일을 Chrome이나 Edge에서 직접 열어 보세요.";
   }
