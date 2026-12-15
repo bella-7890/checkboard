@@ -9,10 +9,10 @@
 -- 0. 기존 table이 있으면 지우기 (처음 만들 때는 아무 일도 일어나지 않습니다)
 drop table if exists public.prep_items;
 
--- 1. table 만들기: 준비 항목 한 개가 한 줄입니다.
+-- 1. table 만들기: 준비 항목 한 개가 row 하나입니다.
 create table public.prep_items (
-  id            bigint generated always as identity primary key, -- 줄 번호 (자동)
-  training_id   uuid    not null,               -- 교육 번호: 같은 교육의 6줄이 같은 값
+  id            bigint generated always as identity primary key, -- row 번호 (자동)
+  training_id   uuid    not null,               -- 교육 번호: 같은 교육의 row 6개가 같은 값
   training_name text    not null,               -- 교육명
   training_date date    not null,               -- 교육일
   registered_by text    not null,               -- 등록자 (부서명이나 별명. 실제 이름은 넣지 않음)

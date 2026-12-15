@@ -264,8 +264,8 @@ async function toggleDone(id, checkbox) {
   const wanted = checkbox.checked;
   checkbox.disabled = true;
   showMessage("저장 중…");
-  // .select()를 붙여 실제로 바뀐 줄을 돌려받습니다.
-  // 접근 권한 정책이 없으면 오류 없이 0줄이 바뀌므로, 줄 수까지 확인합니다.
+  // .select()를 붙여 실제로 바뀐 row를 돌려받습니다.
+  // 접근 권한 정책이 없으면 오류 없이 row 0개가 바뀌므로, row 수까지 확인합니다.
   const { data, error } = await db.from(TABLE).update({ done: wanted, done_at: wanted ? new Date().toISOString() : null }).eq("id", id).select();
   checkbox.disabled = false;
   if (error || !data || data.length === 0) {
