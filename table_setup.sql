@@ -1,15 +1,15 @@
--- 교육 준비 체크 보드: 표 만들기와 접근 권한 설정
+-- 교육 준비 체크 보드: table 만들기와 접근 권한 설정
 -- Supabase의 SQL Editor에 전체를 붙여 넣고 Run을 누릅니다.
 -- 교육용 가상 데이터 전용입니다. 누구나 읽고 쓸 수 있게 열어 두는 설정이므로
 -- 실제 이름, 연락처, 사내 정보는 넣지 않습니다.
 
--- 잘못 만들었을 때: 이 설정문 전체를 다시 붙여 넣고 Run을 누르면
--- 기존 표를 지우고 처음 상태로 새로 만듭니다. 표 안의 데이터도 함께 지워집니다.
+-- 잘못 만들었을 때: 이 query 전체를 다시 붙여 넣고 Run을 누르면
+-- 기존 table을 지우고 처음 상태로 새로 만듭니다. table 안의 데이터도 함께 지워집니다.
 
--- 0. 기존 표가 있으면 지우기 (처음 만들 때는 아무 일도 일어나지 않습니다)
+-- 0. 기존 table이 있으면 지우기 (처음 만들 때는 아무 일도 일어나지 않습니다)
 drop table if exists public.prep_items;
 
--- 1. 표 만들기: 준비 항목 한 개가 한 줄입니다.
+-- 1. table 만들기: 준비 항목 한 개가 한 줄입니다.
 create table public.prep_items (
   id            bigint generated always as identity primary key, -- 줄 번호 (자동)
   training_id   uuid    not null,               -- 교육 번호: 같은 교육의 6줄이 같은 값
@@ -32,5 +32,5 @@ create policy "insert for everyone" on public.prep_items for insert to anon with
 create policy "update for everyone" on public.prep_items for update to anon using (true) with check (true);
 create policy "delete for everyone" on public.prep_items for delete to anon using (true);
 
--- 4. 공개용 키에 표 사용 권한 주기
+-- 4. 공개용 키에 table 사용 권한 주기
 grant select, insert, update, delete on public.prep_items to anon;
